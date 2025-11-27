@@ -186,12 +186,16 @@ public class Printtokens{
 	      else
 	        return false;
 	   }
+	 if (str_com_id == 0 && ch == '"') {
+	        return true;
+	    }
 
 	 if(is_spec_symbol(ch)==true) return true; /* is special_symbol? */
 	 if(ch ==' ' || ch=='\n'|| ch=='\r' || ch==59) return true; 
 	                              /* others until meet blank or tab or 59 */
 	 return false;               /* other case,return FALSE */
 	}
+	
 	
 	/****************************************************/
 	/* NAME :	token_type                          */
@@ -289,10 +293,16 @@ public class Printtokens{
 	/*************************************/
 	static boolean is_char_constant(String str)
 	{
-	  if (str.length() > 2 || str.charAt(0)=='#' && Character.isLetter(str.charAt(1))) 
-	     return true;
-	  else  
-	     return false;
+	    //  valid char constant should be exactly 2 chars follow by letter
+	    if (str == null || str.length() != 2) {
+	        return false;
+	    }
+	
+	    if (str.charAt(0) == '#' && Character.isLetter(str.charAt(1))) {
+	        return true;
+	    } else {
+	        return false;
+	    }
 	}
 	
 	/*************************************/
@@ -302,22 +312,25 @@ public class Printtokens{
 	/*************************************/
 	static boolean is_num_constant(String str)
 	{
-	  int i=1;
-	  
-	  if ( Character.isDigit(str.charAt(0))) 
+	  int i = 0;
+
+	  if (str == null || str.length() == 0)
+	    return false;
+
+	  if (Character.isDigit(str.charAt(0)))
 	    {
-		while ( i < str.length() && str.charAt(i) != '\0' )  
-	      {
-		   if(Character.isDigit(str.charAt(i+1)))
-	         i++;
-	       else
-	         return false;
-	      }                         /* end WHILE */
-	    return true;
+	      while (i < str.length() && str.charAt(i) != '\0')
+	        {
+	          if (Character.isDigit(str.charAt(i)))
+	            i++;
+	          else
+	            return false;
+	        }                         /* end WHILE */
+	      return true;
 	    }
 	  else
-	   return false;               /* other return FALSE */
-	}
+	    return false;               /* other return FALSE */
+		}
 	
 	/*************************************/
 	/* NAME:	is_str_constant      */
@@ -326,19 +339,21 @@ public class Printtokens{
 	/*************************************/
 	static boolean is_str_constant(String str)
 	{
-	  int i=1;
-	 
-	  if ( str.charAt(0) =='"')
-	     { while (i < str.length() && str.charAt(i)!='\0') 
-	         { if(str.charAt(i)=='"' )
-	             return true;        /* meet the second '"'           */
-	           else
-	           i++;
-	         }               /* end WHILE */
-	     return true;	
+	    int i = 0;
+
+	    if (str == null || str.length() == 0)
+	        return false;
+
+	    if (!Character.isLetter(str.charAt(0)))
+	        return false;
+
+	    for (i = 1; i < str.length(); i++) {
+	        if (!Character.isLetter(str.charAt(i))) {
+	            return false;
+	        }
 	    }
-	  else
-	    return false;       /* other return FALSE */
+
+	    return true;
 	}
 	
 	/*************************************/
@@ -348,21 +363,21 @@ public class Printtokens{
 	/*************************************/
 	static boolean is_identifier(String str)
 	{
-	  int i=1; 
+	    // needs to start w/ a letter
+	    if (!Character.isLetter(str.charAt(0))) {
+	        return false;
+	    }
 
-	  if ( Character.isLetter(str.charAt(0)) ) 
-	     {
-	        while(i < str.length() && str.charAt(i) !='\0' )   /* unti meet the end token sign */
-	           { 
-	            if(Character.isLetter(str.charAt(i)) || Character.isDigit(str.charAt(i)))   
-	               i++;
-	            else
-	               return false;
-	           }      /* end WHILE */
-		    return false; 
-	     }
-	  else
-		return true; 
+	    // Remaining chars: only letters or digits (no '-')
+	    for (int i = 1; i < str.length(); i++) {
+	        char c = str.charAt(i);
+	        if (!Character.isLetter(c) && !Character.isDigit(c)) {
+	            return false;
+	        }
+	    }
+
+	    // If we get here, it's a valid identifier
+	    return true;
 	}
 	
 	
@@ -375,7 +390,7 @@ public class Printtokens{
 	/*************************************************/
 	static void print_spec_symbol(String str)
 	{
-		if      (str.equals(")")) 
+		if      (str.equals("(")) 
 	    {
 	         
 	             System.out.print("lparen.\n");
