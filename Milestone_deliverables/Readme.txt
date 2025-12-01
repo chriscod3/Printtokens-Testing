@@ -81,13 +81,12 @@ Milestone_deliverables/UnitTestingCoverageReport/index.html
 
 ## End-to-End (Main Method) Testing
 
-End-to-end testing of the `main()` method is handled **separately by the project partner**, as required by the rubric.
 
 
 
 ## Contributors
 
-- **Chris Atuti** – Unit Tests, Fault Report, Unit Coverage  
-- **Jason Yeung** – End-to-End (Main Method) Testing  
+- **Chris Atuti** 
+- **Jason Yeung** 
 
 
