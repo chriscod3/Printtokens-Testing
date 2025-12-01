@@ -86,5 +86,5 @@ Milestone_deliverables/UnitTestingCoverageReport/index.html
 
 ## Contributors
 
-- **Chris Atuti** – Unit Tests, Fault Report, Unit Coverage  
-- **Jason Yeung** – End-to-End (Main Method) Testing  
+- **Chris Atuti**
+- **Jason Yeung**  
