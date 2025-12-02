@@ -34,17 +34,17 @@ To run this project, you need:
 
 
 
-## How to Run Unit Tests (NonMainMethods.java)
+## How to Run Unit Tests (UnitTests.java)
 
 All unit tests are located in:
 
-src/test/java/cse4321/NonMainMethodsTests.java
+src/test/java/cse4321/UnitTests.java
 
 
 ### Run Tests in Eclipse:
 
 1. Navigate to:
-src/test/java/cse4321/NonMainMethodsTests.java
+src/test/java/cse4321/UnitTests.java
 
 2. Right-click the file
 3. Select:
@@ -62,7 +62,7 @@ Run As → JUnit Test
 All detected faults were fixed and documented in:
 
 
-Milestone_deliverables/JUnit/Junit_Faults_Correction_Report.pdf
+deliverables/JUnit/Junit_Faults_Correction.pdf
 
 
 
@@ -74,7 +74,7 @@ To view coverage:
 
 1. Open this file in a web browser:
 
-Milestone_deliverables/UnitTestingCoverageReport/index.html
+deliverables/UnitTestingCoverageReport/index.html
 
 
 
