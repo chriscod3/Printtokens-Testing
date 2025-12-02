@@ -1,0 +1,727 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../../../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../../../jacoco-resources/report.gif" type="image/gif"/><title>EndToEndTests.java</title><link rel="stylesheet" href="../../../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../../../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../../../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../../../index.html" class="el_report">UnitTests (1) (Dec 2, 2025 2:28:33 PM)</a> &gt; <a href="../../index.html" class="el_group">project-1-lakers-in-5</a> &gt; <a href="../index.html" class="el_bundle">src/test</a> &gt; <a href="index.source.html" class="el_package">default</a> &gt; <span class="el_source">EndToEndTests.java</span></div><h1>EndToEndTests.java</h1><pre class="source lang-java linenums">import static org.junit.Assert.*;
+import org.junit.Test;
+import java.io.ByteArrayInputStream;
+import java.io.ByteArrayOutputStream;
+import java.io.PrintStream;
+import java.io.InputStream;
+import java.io.File;
+import java.io.PrintWriter;
+
+<span class="nc" id="L10">public class EndToEndTests {</span>
+    
+    // Helper method to run Printtokens.main with specified args and stdin content
+    private String runMainWithArgsAndInput(String[] args, String stdinContent) {
+<span class="nc" id="L14">        ByteArrayOutputStream out = new ByteArrayOutputStream();</span>
+<span class="nc" id="L15">        PrintStream originalOut = System.out;</span>
+<span class="nc" id="L16">        InputStream originalIn = System.in;</span>
+        try {
+<span class="nc" id="L18">            System.setOut(new PrintStream(out));</span>
+<span class="nc bnc" id="L19" title="All 2 branches missed.">            if (stdinContent != null) {</span>
+<span class="nc" id="L20">                System.setIn(new ByteArrayInputStream(stdinContent.getBytes()));</span>
+            }
+<span class="nc" id="L22">            Printtokens.main(args);</span>
+<span class="nc" id="L23">        } finally {</span>
+<span class="nc" id="L24">            System.setOut(originalOut);</span>
+<span class="nc" id="L25">            System.setIn(originalIn);</span>
+        }
+<span class="nc" id="L27">        return out.toString();</span>
+    }
+    
+    // empty input test
+    
+    @Test
+    public void test_main_noArgs_emptyInput() {
+<span class="nc" id="L34">        String out = runMainWithArgsAndInput(new String[]{}, &quot;&quot;);</span>
+<span class="nc" id="L35">        assertEquals(&quot;&quot;, out);</span>
+<span class="nc" id="L36">    }</span>
+    
+    // Spec symbol test
+    
+    @Test
+    public void test_main_lparen() {
+<span class="nc" id="L42">        String out = runMainWithArgsAndInput(new String[]{}, &quot;(&quot;);</span>
+<span class="nc" id="L43">        assertEquals(&quot;lparen.\n&quot;, out);</span>
+<span class="nc" id="L44">    }</span>
+    
+    @Test
+    public void test_main_rparen() {
+<span class="nc" id="L48">        String out = runMainWithArgsAndInput(new String[]{}, &quot;)&quot;);</span>
+<span class="nc" id="L49">        assertEquals(&quot;rparen.\n&quot;, out);</span>
+<span class="nc" id="L50">    }</span>
+    
+    @Test
+    public void test_main_lsquare() {
+<span class="nc" id="L54">        String out = runMainWithArgsAndInput(new String[]{}, &quot;[&quot;);</span>
+<span class="nc" id="L55">        assertEquals(&quot;lsquare.\n&quot;, out);</span>
+<span class="nc" id="L56">    }</span>
+    
+    @Test
+    public void test_main_rsquare() {
+<span class="nc" id="L60">        String out = runMainWithArgsAndInput(new String[]{}, &quot;]&quot;);</span>
+<span class="nc" id="L61">        assertEquals(&quot;rsquare.\n&quot;, out);</span>
+<span class="nc" id="L62">    }</span>
+    
+    @Test
+    public void test_main_quote() {
+<span class="nc" id="L66">        String out = runMainWithArgsAndInput(new String[]{}, &quot;'&quot;);</span>
+<span class="nc" id="L67">        assertEquals(&quot;quote.\n&quot;, out);</span>
+<span class="nc" id="L68">    }</span>
+    
+    @Test
+    public void test_main_backquote() {
+<span class="nc" id="L72">        String out = runMainWithArgsAndInput(new String[]{}, &quot;`&quot;);</span>
+<span class="nc" id="L73">        assertEquals(&quot;bquote.\n&quot;, out);</span>
+<span class="nc" id="L74">    }</span>
+    
+    @Test
+    public void test_main_comma() {
+<span class="nc" id="L78">        String out = runMainWithArgsAndInput(new String[]{}, &quot;,&quot;);</span>
+<span class="nc" id="L79">        assertEquals(&quot;comma.\n&quot;, out);</span>
+<span class="nc" id="L80">    }</span>
+    
+    // keyword test
+    
+    @Test
+    public void test_main_keyword_and() {
+<span class="nc" id="L86">        String out = runMainWithArgsAndInput(new String[]{}, &quot;and&quot;);</span>
+<span class="nc" id="L87">        assertEquals(&quot;keyword,\&quot;and\&quot;.\n&quot;, out);</span>
+<span class="nc" id="L88">    }</span>
+    
+    @Test
+    public void test_main_keyword_or() {
+<span class="nc" id="L92">        String out = runMainWithArgsAndInput(new String[]{}, &quot;or&quot;);</span>
+<span class="nc" id="L93">        assertEquals(&quot;keyword,\&quot;or\&quot;.\n&quot;, out);</span>
+<span class="nc" id="L94">    }</span>
+    
+    @Test
+    public void test_main_keyword_if() {
+<span class="nc" id="L98">        String out = runMainWithArgsAndInput(new String[]{}, &quot;if&quot;);</span>
+<span class="nc" id="L99">        assertEquals(&quot;keyword,\&quot;if\&quot;.\n&quot;, out);</span>
+<span class="nc" id="L100">    }</span>
+    
+    @Test
+    public void test_main_keyword_lambda() {
+<span class="nc" id="L104">        String out = runMainWithArgsAndInput(new String[]{}, &quot;lambda&quot;);</span>
+<span class="nc" id="L105">        assertEquals(&quot;keyword,\&quot;lambda\&quot;.\n&quot;, out);</span>
+<span class="nc" id="L106">    }</span>
+    
+    // Identifier test
+    
+    @Test
+    public void test_main_identifier_abc() {
+<span class="nc" id="L112">        String out = runMainWithArgsAndInput(new String[]{}, &quot;abc&quot;);</span>
+<span class="nc" id="L113">        assertEquals(&quot;identifier,\&quot;abc\&quot;.\n&quot;, out);</span>
+<span class="nc" id="L114">    }</span>
+    
+    @Test
+    public void test_main_identifier_ab1() {
+<span class="nc" id="L118">        String out = runMainWithArgsAndInput(new String[]{}, &quot;ab1&quot;);</span>
+<span class="nc" id="L119">        assertEquals(&quot;identifier,\&quot;ab1\&quot;.\n&quot;, out);</span>
+<span class="nc" id="L120">    }</span>
+    
+    // Numeric test
+    
+    @Test
+    public void test_main_numeric_123() {
+<span class="nc" id="L126">        String out = runMainWithArgsAndInput(new String[]{}, &quot;123&quot;);</span>
+<span class="nc" id="L127">        assertEquals(&quot;numeric,123.\n&quot;, out);</span>
+<span class="nc" id="L128">    }</span>
+    
+    @Test
+    public void test_main_numeric_0() {
+<span class="nc" id="L132">        String out = runMainWithArgsAndInput(new String[]{}, &quot;0&quot;);</span>
+<span class="nc" id="L133">        assertEquals(&quot;numeric,0.\n&quot;, out);</span>
+<span class="nc" id="L134">    }</span>
+    
+    //charac const test
+    
+    @Test
+    public void test_main_charConstant_hashA() {
+<span class="nc" id="L140">        String out = runMainWithArgsAndInput(new String[]{}, &quot;#A&quot;);</span>
+<span class="nc" id="L141">        assertEquals(&quot;character,\&quot;A\&quot;.\n&quot;, out);</span>
+<span class="nc" id="L142">    }</span>
+    
+    @Test
+    public void test_main_charConstant_hashZ() {
+<span class="nc" id="L146">        String out = runMainWithArgsAndInput(new String[]{}, &quot;#Z&quot;);</span>
+<span class="nc" id="L147">        assertEquals(&quot;character,\&quot;Z\&quot;.\n&quot;, out);</span>
+<span class="nc" id="L148">    }</span>
+    
+    // str const test
+    
+    @Test
+    public void test_main_stringConstant_hello() {
+<span class="nc" id="L154">        String out = runMainWithArgsAndInput(new String[]{}, &quot;hello&quot;);</span>
+<span class="nc" id="L155">        assertEquals(&quot;identifier,\&quot;hello\&quot;.\n&quot;, out);  // Change to identifier, not string</span>
+<span class="nc" id="L156">    }</span>
+    
+    // comment test
+    
+    @Test
+    public void test_main_comment_semicolon() {
+<span class="nc" id="L162">        String out = runMainWithArgsAndInput(new String[]{}, &quot;;&quot;);</span>
+<span class="nc" id="L163">        assertEquals(&quot;comment,\&quot;;\&quot;.\n&quot;, out);</span>
+<span class="nc" id="L164">    }</span>
+    
+    @Test
+    public void test_main_comment_withText() {
+<span class="nc" id="L168">        String out = runMainWithArgsAndInput(new String[]{}, &quot;;this is a comment&quot;);</span>
+<span class="nc" id="L169">        assertEquals(&quot;comment,\&quot;;this is a comment\&quot;.\n&quot;, out);</span>
+<span class="nc" id="L170">    }</span>
+    
+    //error token tests
+    
+    @Test
+    public void test_main_error_at() {
+<span class="nc" id="L176">        String out = runMainWithArgsAndInput(new String[]{}, &quot;@&quot;);</span>
+<span class="nc" id="L177">        assertEquals(&quot;error,\&quot;@\&quot;.\n&quot;, out);</span>
+<span class="nc" id="L178">    }</span>
+    
+    @Test
+    public void test_main_error_question() {
+<span class="nc" id="L182">        String out = runMainWithArgsAndInput(new String[]{}, &quot;?&quot;);</span>
+<span class="nc" id="L183">        assertEquals(&quot;error,\&quot;?\&quot;.\n&quot;, out);</span>
+<span class="nc" id="L184">    }</span>
+    
+    @Test
+    public void test_main_error_12a() {
+<span class="nc" id="L188">        String out = runMainWithArgsAndInput(new String[]{}, &quot;12a&quot;);</span>
+<span class="nc" id="L189">        assertEquals(&quot;error,\&quot;12a\&quot;.\n&quot;, out);</span>
+<span class="nc" id="L190">    }</span>
+    
+    // multiple token tests
+    
+    @Test
+    public void test_main_multipleTokens_andLparen() {
+<span class="nc" id="L196">        String out = runMainWithArgsAndInput(new String[]{}, &quot;and (&quot;);</span>
+<span class="nc" id="L197">        String expected = &quot;keyword,\&quot;and\&quot;.\n&quot; + &quot;lparen.\n&quot;;</span>
+<span class="nc" id="L198">        assertEquals(expected, out);</span>
+<span class="nc" id="L199">    }</span>
+    
+    @Test
+    public void test_main_multipleTokens_123abc() {
+<span class="nc" id="L203">        String out = runMainWithArgsAndInput(new String[]{}, &quot;123 abc&quot;);</span>
+<span class="nc" id="L204">        String expected = &quot;numeric,123.\n&quot; + &quot;identifier,\&quot;abc\&quot;.\n&quot;;</span>
+<span class="nc" id="L205">        assertEquals(expected, out);</span>
+<span class="nc" id="L206">    }</span>
+    
+    @Test
+    public void test_main_multipleTokens_mixedTypes() {
+<span class="nc" id="L210">        String out = runMainWithArgsAndInput(new String[]{}, &quot;and 123 ( abc&quot;);</span>
+<span class="nc" id="L211">        String expected = &quot;keyword,\&quot;and\&quot;.\n&quot; +</span>
+                          &quot;numeric,123.\n&quot; +
+                          &quot;lparen.\n&quot; +
+                          &quot;identifier,\&quot;abc\&quot;.\n&quot;;
+<span class="nc" id="L215">        assertEquals(expected, out);</span>
+<span class="nc" id="L216">    }</span>
+    
+    // file input tests
+    
+    @Test
+    public void test_main_emptyFile() throws Exception {
+<span class="nc" id="L222">        File temp = File.createTempFile(&quot;empty&quot;, &quot;.txt&quot;);</span>
+<span class="nc" id="L223">        temp.deleteOnExit();</span>
+<span class="nc" id="L224">        String out = runMainWithArgsAndInput(new String[]{temp.getAbsolutePath()}, null);</span>
+<span class="nc" id="L225">        assertEquals(&quot;&quot;, out);</span>
+<span class="nc" id="L226">    }</span>
+    
+    @Test
+    public void test_main_fileWithTokens() throws Exception {
+<span class="nc" id="L230">        File temp = File.createTempFile(&quot;tokens&quot;, &quot;.txt&quot;);</span>
+<span class="nc" id="L231">        temp.deleteOnExit();</span>
+<span class="nc" id="L232">        PrintWriter pw = new PrintWriter(temp);</span>
+<span class="nc" id="L233">        pw.print(&quot;and ( 123&quot;);</span>
+<span class="nc" id="L234">        pw.close();</span>
+<span class="nc" id="L235">        String out = runMainWithArgsAndInput(new String[]{temp.getAbsolutePath()}, null);</span>
+<span class="nc" id="L236">        String expected = &quot;keyword,\&quot;and\&quot;.\n&quot; +</span>
+                          &quot;lparen.\n&quot; +
+                          &quot;numeric,123.\n&quot;;
+<span class="nc" id="L239">        assertEquals(expected, out);</span>
+<span class="nc" id="L240">    }</span>
+    
+    // error cond tests
+    
+    @Test
+    public void test_main_twoArgs_error() {
+<span class="nc" id="L246">        String out = runMainWithArgsAndInput(new String[]{&quot;file1.txt&quot;, &quot;extra&quot;}, &quot;(&quot;);</span>
+<span class="nc" id="L247">        assertTrue(out.contains(&quot;Error! Please give the token stream&quot;));</span>
+<span class="nc" id="L248">        assertTrue(out.contains(&quot;lparen.\n&quot;));</span>
+<span class="nc" id="L249">    }</span>
+    
+    // whitespace hand tests
+    
+    @Test
+    public void test_main_leadingWhitespace() {
+<span class="nc" id="L255">        String out = runMainWithArgsAndInput(new String[]{}, &quot;   abc&quot;);</span>
+<span class="nc" id="L256">        assertEquals(&quot;identifier,\&quot;abc\&quot;.\n&quot;, out);</span>
+<span class="nc" id="L257">    }</span>
+    
+    @Test
+    public void test_main_newlinesBetweenTokens() {
+<span class="nc" id="L261">        String out = runMainWithArgsAndInput(new String[]{}, &quot;and\n(\n123&quot;);</span>
+<span class="nc" id="L262">        String expected = &quot;keyword,\&quot;and\&quot;.\n&quot; +</span>
+                          &quot;lparen.\n&quot; +
+                          &quot;numeric,123.\n&quot;;
+<span class="nc" id="L265">        assertEquals(expected, out);</span>
+<span class="nc" id="L266">    }</span>
+ // Test the &quot;two arguments&quot; error path more thoroughly
+    @Test
+    public void test_main_twoArgs_continuesAfterError() {
+<span class="nc" id="L270">        String out = runMainWithArgsAndInput(new String[]{&quot;arg1&quot;, &quot;arg2&quot;}, &quot;and 123&quot;);</span>
+<span class="nc" id="L271">        assertTrue(out.contains(&quot;Error! Please give the token stream&quot;));</span>
+<span class="nc" id="L272">        assertTrue(out.contains(&quot;keyword,\&quot;and\&quot;&quot;));</span>
+<span class="nc" id="L273">        assertTrue(out.contains(&quot;numeric,123&quot;));</span>
+<span class="nc" id="L274">    }</span>
+
+    // Test string with quotes (the id==1 path in get_token)
+    @Test
+    public void test_main_stringWithQuotes() {
+<span class="nc" id="L279">        String out = runMainWithArgsAndInput(new String[]{}, &quot;\&quot;hello\&quot;&quot;);</span>
+<span class="nc" id="L280">        assertTrue(out.contains(&quot;hello&quot;));</span>
+<span class="nc" id="L281">    }</span>
+
+
+    @Test
+    public void test_main_keyword_arrow() {
+<span class="nc" id="L286">        String out = runMainWithArgsAndInput(new String[]{}, &quot;=&gt;&quot;);</span>
+<span class="nc" id="L287">        assertEquals(&quot;keyword,\&quot;=&gt;\&quot;.\n&quot;, out);</span>
+<span class="nc" id="L288">    }</span>
+
+
+    // Test multiple special symbols in a row
+    @Test
+    public void test_main_multipleSpecialSymbols() {
+<span class="nc" id="L294">        String out = runMainWithArgsAndInput(new String[]{}, &quot;()[]&quot;);</span>
+<span class="nc" id="L295">        String expected = &quot;lparen.\n&quot; +</span>
+                          &quot;rparen.\n&quot; +
+                          &quot;lsquare.\n&quot; +
+                          &quot;rsquare.\n&quot;;
+<span class="nc" id="L299">        assertEquals(expected, out);</span>
+  
+<span class="nc" id="L301">    }</span>
+ // Test all remaining keywords
+    @Test
+    public void test_main_keyword_xor() {
+<span class="nc" id="L305">        String out = runMainWithArgsAndInput(new String[]{}, &quot;xor&quot;);</span>
+<span class="nc" id="L306">        assertEquals(&quot;keyword,\&quot;xor\&quot;.\n&quot;, out);</span>
+<span class="nc" id="L307">    }</span>
+
+    // Test multiple tokens together
+    @Test
+    public void test_main_allSpecialSymbols() {
+<span class="nc" id="L312">        String out = runMainWithArgsAndInput(new String[]{}, &quot;( ) [ ] ' ` ,&quot;);</span>
+<span class="nc" id="L313">        String expected = &quot;lparen.\nrparen.\nlsquare.\nrsquare.\nquote.\nbquote.\ncomma.\n&quot;;</span>
+<span class="nc" id="L314">        assertEquals(expected, out);</span>
+<span class="nc" id="L315">    }</span>
+
+    // Test comment followed by token
+    @Test
+    public void test_main_commentThenToken() {
+<span class="nc" id="L320">        String out = runMainWithArgsAndInput(new String[]{}, &quot;;comment\n123&quot;);</span>
+<span class="nc" id="L321">        assertTrue(out.contains(&quot;comment&quot;));</span>
+<span class="nc" id="L322">        assertTrue(out.contains(&quot;numeric,123&quot;));</span>
+<span class="nc" id="L323">    }</span>
+
+    // Test multiple character constants
+    @Test
+    public void test_main_charConstant_hashB() {
+<span class="nc" id="L328">        String out = runMainWithArgsAndInput(new String[]{}, &quot;#B&quot;);</span>
+<span class="nc" id="L329">        assertEquals(&quot;character,\&quot;B\&quot;.\n&quot;, out);</span>
+<span class="nc" id="L330">    }</span>
+
+    // Test longer identifier
+    @Test
+    public void test_main_identifier_longer() {
+<span class="nc" id="L335">        String out = runMainWithArgsAndInput(new String[]{}, &quot;variable123&quot;);</span>
+<span class="nc" id="L336">        assertEquals(&quot;identifier,\&quot;variable123\&quot;.\n&quot;, out);</span>
+<span class="nc" id="L337">    }</span>
+
+    // Test zero
+    @Test
+    public void test_main_zero() {
+<span class="nc" id="L342">        String out = runMainWithArgsAndInput(new String[]{}, &quot;0&quot;);</span>
+<span class="nc" id="L343">        assertEquals(&quot;numeric,0.\n&quot;, out);</span>
+<span class="nc" id="L344">    }</span>
+ // Test with newlines between token
+    @Test
+    public void test_main_tokensWithNewlines() {
+<span class="nc" id="L348">        String out = runMainWithArgsAndInput(new String[]{}, &quot;and\n123\n(&quot;);</span>
+<span class="nc" id="L349">        String expected = &quot;keyword,\&quot;and\&quot;.\nnumeric,123.\nlparen.\n&quot;;</span>
+<span class="nc" id="L350">        assertEquals(expected, out);</span>
+<span class="nc" id="L351">    }</span>
+
+    // Test semicolon 
+    @Test
+    public void test_main_semicolonAsDelimiter() {
+<span class="nc" id="L356">        String out = runMainWithArgsAndInput(new String[]{}, &quot;and;123&quot;);</span>
+<span class="nc" id="L357">        assertTrue(out.contains(&quot;keyword,\&quot;and\&quot;&quot;));</span>
+<span class="nc" id="L358">        assertTrue(out.contains(&quot;comment,\&quot;;123\&quot;&quot;));</span>
+<span class="nc" id="L359">    }</span>
+
+    // Test identifier followed by special symbol (no space)
+    @Test
+    public void test_main_identifierFollowedBySymbol() {
+<span class="nc" id="L364">        String out = runMainWithArgsAndInput(new String[]{}, &quot;abc(&quot;);</span>
+<span class="nc" id="L365">        String expected = &quot;identifier,\&quot;abc\&quot;.\nlparen.\n&quot;;</span>
+<span class="nc" id="L366">        assertEquals(expected, out);</span>
+<span class="nc" id="L367">    }</span>
+
+    // Test number followed by special symbol (no space)
+    @Test
+    public void test_main_numberFollowedBySymbol() {
+<span class="nc" id="L372">        String out = runMainWithArgsAndInput(new String[]{}, &quot;123)&quot;);</span>
+<span class="nc" id="L373">        String expected = &quot;numeric,123.\nrparen.\n&quot;;</span>
+<span class="nc" id="L374">        assertEquals(expected, out);</span>
+<span class="nc" id="L375">    }</span>
+
+    // Test invalid char constant (too long)
+    @Test
+    public void test_main_invalidCharConstant() {
+<span class="nc" id="L380">        String out = runMainWithArgsAndInput(new String[]{}, &quot;#ABC&quot;);</span>
+<span class="nc" id="L381">        assertEquals(&quot;error,\&quot;#ABC\&quot;.\n&quot;, out);</span>
+<span class="nc" id="L382">    }</span>
+
+    // Test invalid char constant (not a letter)
+    @Test
+    public void test_main_invalidCharConstant_digit() {
+<span class="nc" id="L387">        String out = runMainWithArgsAndInput(new String[]{}, &quot;#1&quot;);</span>
+<span class="nc" id="L388">        assertEquals(&quot;error,\&quot;#1\&quot;.\n&quot;, out);</span>
+<span class="nc" id="L389">    }</span>
+
+    // Test string/comment with special ending
+    @Test
+    public void test_main_commentWithNewline() {
+<span class="nc" id="L394">        String out = runMainWithArgsAndInput(new String[]{}, &quot;;test\nand&quot;);</span>
+<span class="nc" id="L395">        assertTrue(out.contains(&quot;comment,\&quot;;test\&quot;&quot;));</span>
+<span class="nc" id="L396">        assertTrue(out.contains(&quot;keyword,\&quot;and\&quot;&quot;));</span>
+<span class="nc" id="L397">    }</span>
+
+    // Test multiple errors
+    @Test
+    public void test_main_multipleErrors() {
+<span class="nc" id="L402">        String out = runMainWithArgsAndInput(new String[]{}, &quot;@ ?&quot;);</span>
+<span class="nc" id="L403">        String expected = &quot;error,\&quot;@\&quot;.\nerror,\&quot;?\&quot;.\n&quot;;</span>
+<span class="nc" id="L404">        assertEquals(expected, out);</span>
+<span class="nc" id="L405">    }</span>
+
+    // Test empty string followed by token
+    @Test
+    public void test_main_spacesBeforeToken() {
+<span class="nc" id="L410">        String out = runMainWithArgsAndInput(new String[]{}, &quot;     and&quot;);</span>
+<span class="nc" id="L411">        assertEquals(&quot;keyword,\&quot;and\&quot;.\n&quot;, out);</span>
+<span class="nc" id="L412">    }</span>
+
+    // Test carriage return handling
+    @Test
+    public void test_main_carriageReturn() {
+<span class="nc" id="L417">        String out = runMainWithArgsAndInput(new String[]{}, &quot;and\r123&quot;);</span>
+<span class="nc" id="L418">        String expected = &quot;keyword,\&quot;and\&quot;.\nnumeric,123.\n&quot;;</span>
+<span class="nc" id="L419">        assertEquals(expected, out);</span>
+<span class="nc" id="L420">    }</span>
+
+    // File tests with actual content
+    @Test
+    public void test_main_fileWithComment() throws Exception {
+<span class="nc" id="L425">        File temp = File.createTempFile(&quot;test&quot;, &quot;.txt&quot;);</span>
+<span class="nc" id="L426">        temp.deleteOnExit();</span>
+<span class="nc" id="L427">        PrintWriter pw = new PrintWriter(temp);</span>
+<span class="nc" id="L428">        pw.println(&quot;;comment&quot;);</span>
+<span class="nc" id="L429">        pw.println(&quot;and&quot;);</span>
+<span class="nc" id="L430">        pw.close();</span>
+        
+<span class="nc" id="L432">        String out = runMainWithArgsAndInput(new String[]{temp.getAbsolutePath()}, null);</span>
+<span class="nc" id="L433">        assertTrue(out.contains(&quot;comment&quot;));</span>
+<span class="nc" id="L434">        assertTrue(out.contains(&quot;keyword,\&quot;and\&quot;&quot;));</span>
+<span class="nc" id="L435">    }</span>
+
+    @Test
+    public void test_main_fileWithMixedTokens() throws Exception {
+<span class="nc" id="L439">        File temp = File.createTempFile(&quot;test&quot;, &quot;.txt&quot;);</span>
+<span class="nc" id="L440">        temp.deleteOnExit();</span>
+<span class="nc" id="L441">        PrintWriter pw = new PrintWriter(temp);</span>
+<span class="nc" id="L442">        pw.print(&quot;123 abc #A&quot;);</span>
+<span class="nc" id="L443">        pw.close();</span>
+        
+<span class="nc" id="L445">        String out = runMainWithArgsAndInput(new String[]{temp.getAbsolutePath()}, null);</span>
+<span class="nc" id="L446">        assertTrue(out.contains(&quot;numeric,123&quot;));</span>
+<span class="nc" id="L447">        assertTrue(out.contains(&quot;identifier,\&quot;abc\&quot;&quot;));</span>
+<span class="nc" id="L448">        assertTrue(out.contains(&quot;character,\&quot;A\&quot;&quot;));</span>
+<span class="nc" id="L449">    }</span>
+ // Test the id==1 path in get_token (string with quote)
+    @Test
+    public void test_main_stringWithQuote() {
+<span class="nc" id="L453">        String out = runMainWithArgsAndInput(new String[]{}, &quot;\&quot;hello&quot;);</span>
+<span class="nc bnc" id="L454" title="All 2 branches missed.">        assertTrue(out.length() &gt; 0);</span>
+<span class="nc" id="L455">    }</span>
+
+    @Test
+    public void test_main_stringWithClosingQuote() {
+<span class="nc" id="L459">        String out = runMainWithArgsAndInput(new String[]{}, &quot;\&quot;test\&quot;&quot;);</span>
+<span class="nc" id="L460">        assertTrue(out.contains(&quot;test&quot;));</span>
+<span class="nc" id="L461">    }</span>
+
+    // Test EOF in middle of token
+    @Test
+    public void test_main_identifierAtEOF() {
+<span class="nc" id="L466">        String out = runMainWithArgsAndInput(new String[]{}, &quot;abc&quot;);</span>
+<span class="nc" id="L467">        assertEquals(&quot;identifier,\&quot;abc\&quot;.\n&quot;, out);</span>
+<span class="nc" id="L468">    }</span>
+
+    @Test  
+    public void test_main_numberAtEOF() {
+<span class="nc" id="L472">        String out = runMainWithArgsAndInput(new String[]{}, &quot;456&quot;);</span>
+<span class="nc" id="L473">        assertEquals(&quot;numeric,456.\n&quot;, out);</span>
+<span class="nc" id="L474">    }</span>
+
+    // Test the ch==59 path
+    @Test
+    public void test_main_tokenBeforeSemicolon() {
+<span class="nc" id="L479">        String out = runMainWithArgsAndInput(new String[]{}, &quot;abc;comment&quot;);</span>
+<span class="nc" id="L480">        assertTrue(out.contains(&quot;identifier,\&quot;abc\&quot;&quot;));</span>
+<span class="nc" id="L481">        assertTrue(out.contains(&quot;comment,\&quot;;comment\&quot;&quot;));</span>
+<span class="nc" id="L482">    }</span>
+
+    // Test special symbol after identifier (unget_char path)
+    @Test
+    public void test_main_identifierBeforeComma() {
+<span class="nc" id="L487">        String out = runMainWithArgsAndInput(new String[]{}, &quot;test,&quot;);</span>
+<span class="nc" id="L488">        String expected = &quot;identifier,\&quot;test\&quot;.\ncomma.\n&quot;;</span>
+<span class="nc" id="L489">        assertEquals(expected, out);</span>
+<span class="nc" id="L490">    }</span>
+
+    // Test all variations of is_token_end str_com_id values
+    @Test
+    public void test_main_commentEndingWithNewline() {
+<span class="nc" id="L495">        String out = runMainWithArgsAndInput(new String[]{}, &quot;;abc\n&quot;);</span>
+<span class="nc" id="L496">        assertEquals(&quot;comment,\&quot;;abc\&quot;.\n&quot;, out);</span>
+<span class="nc" id="L497">    }</span>
+
+    @Test
+    public void test_main_stringEndingWithNewline() {
+<span class="nc" id="L501">        String out = runMainWithArgsAndInput(new String[]{}, &quot;\&quot;test\n&quot;);</span>
+<span class="nc" id="L502">        assertTrue(out.contains(&quot;test&quot;));</span>
+<span class="nc" id="L503">    }</span>
+
+    // Test really long sequences
+    @Test
+    public void test_main_longSequence() {
+<span class="nc" id="L508">        String out = runMainWithArgsAndInput(new String[]{}, </span>
+<span class="nc" id="L509">            &quot;and or if xor lambda =&gt; ( ) [ ] ' ` , 123 456 abc xyz #A #B ;comment&quot;);</span>
+        // Just verify it processes everything
+<span class="nc" id="L511">        assertTrue(out.contains(&quot;keyword,\&quot;and\&quot;&quot;));</span>
+<span class="nc" id="L512">        assertTrue(out.contains(&quot;keyword,\&quot;lambda\&quot;&quot;));</span>
+<span class="nc" id="L513">        assertTrue(out.contains(&quot;numeric,123&quot;));</span>
+<span class="nc" id="L514">        assertTrue(out.contains(&quot;character,\&quot;A\&quot;&quot;));</span>
+<span class="nc" id="L515">        assertTrue(out.contains(&quot;comment&quot;));</span>
+<span class="nc" id="L516">    }</span>
+
+    // Test number followed by letter 
+    @Test
+    public void test_main_numberThenLetter() {
+<span class="nc" id="L521">        String out = runMainWithArgsAndInput(new String[]{}, &quot;123abc&quot;);</span>
+<span class="nc" id="L522">        assertEquals(&quot;error,\&quot;123abc\&quot;.\n&quot;, out);</span>
+<span class="nc" id="L523">    }</span>
+
+    // Test hash without letter
+    @Test
+    public void test_main_hashAlone() {
+<span class="nc" id="L528">        String out = runMainWithArgsAndInput(new String[]{}, &quot;#&quot;);</span>
+<span class="nc" id="L529">        assertEquals(&quot;error,\&quot;#\&quot;.\n&quot;, out);</span>
+<span class="nc" id="L530">    }</span>
+
+    // Test single char identifier
+    @Test
+    public void test_main_singleCharIdentifier() {
+<span class="nc" id="L535">        String out = runMainWithArgsAndInput(new String[]{}, &quot;a&quot;);</span>
+<span class="nc" id="L536">        assertEquals(&quot;identifier,\&quot;a\&quot;.\n&quot;, out);</span>
+<span class="nc" id="L537">    }</span>
+
+    // Test really long identifier
+    @Test
+    public void test_main_longIdentifier() {
+<span class="nc" id="L542">        String out = runMainWithArgsAndInput(new String[]{}, &quot;abcdefghijklmnopqrstuvwxyz123456&quot;);</span>
+<span class="nc" id="L543">        assertEquals(&quot;identifier,\&quot;abcdefghijklmnopqrstuvwxyz123456\&quot;.\n&quot;, out);</span>
+<span class="nc" id="L544">    }</span>
+
+    // Test really long number
+    @Test
+    public void test_main_longNumber() {
+<span class="nc" id="L549">        String out = runMainWithArgsAndInput(new String[]{}, &quot;123456789012345&quot;);</span>
+<span class="nc" id="L550">        assertEquals(&quot;numeric,123456789012345.\n&quot;, out);</span>
+<span class="nc" id="L551">    }</span>
+ // Hit the str_com_id==1 branches in is_token_end (string mode)
+    @Test
+    public void test_main_stringWithTab() {
+<span class="nc" id="L555">        String out = runMainWithArgsAndInput(new String[]{}, &quot;\&quot;hello\t&quot;);</span>
+<span class="nc bnc" id="L556" title="All 2 branches missed.">        assertTrue(out.length() &gt; 0);</span>
+<span class="nc" id="L557">    }</span>
+
+    @Test
+    public void test_main_stringWithCarriageReturn() {
+<span class="nc" id="L561">        String out = runMainWithArgsAndInput(new String[]{}, &quot;\&quot;test\r&quot;);</span>
+<span class="nc bnc" id="L562" title="All 2 branches missed.">        assertTrue(out.length() &gt; 0);</span>
+<span class="nc" id="L563">    }</span>
+
+    // Hit the str_com_id==2 branches in is_token_end (comment mode)
+    @Test
+    public void test_main_commentWithTab() {
+<span class="nc" id="L568">        String out = runMainWithArgsAndInput(new String[]{}, &quot;;comment\t&quot;);</span>
+<span class="nc" id="L569">        assertTrue(out.contains(&quot;comment&quot;));</span>
+<span class="nc" id="L570">    }</span>
+
+    @Test
+    public void test_main_commentWithCarriageReturn() {
+<span class="nc" id="L574">        String out = runMainWithArgsAndInput(new String[]{}, &quot;;test\r&quot;);</span>
+<span class="nc" id="L575">        assertTrue(out.contains(&quot;comment&quot;));</span>
+<span class="nc" id="L576">    }</span>
+
+    // Hit the quote detection in is_token_end when str_com_id==0
+    @Test
+    public void test_main_quoteAfterIdentifier() {
+<span class="nc" id="L581">        String out = runMainWithArgsAndInput(new String[]{}, &quot;abc\&quot;&quot;);</span>
+<span class="nc" id="L582">        assertTrue(out.contains(&quot;identifier,\&quot;abc\&quot;&quot;));</span>
+<span class="nc" id="L583">    }</span>
+
+    // Hit unget_char and get_char more
+    @Test
+    public void test_main_multipleSpecialSymbolsNoSpaces() {
+<span class="nc" id="L588">        String out = runMainWithArgsAndInput(new String[]{}, &quot;()[]'`,&quot;);</span>
+<span class="nc" id="L589">        assertTrue(out.contains(&quot;lparen&quot;));</span>
+<span class="nc" id="L590">        assertTrue(out.contains(&quot;rparen&quot;));</span>
+<span class="nc" id="L591">        assertTrue(out.contains(&quot;lsquare&quot;));</span>
+<span class="nc" id="L592">        assertTrue(out.contains(&quot;rsquare&quot;));</span>
+<span class="nc" id="L593">    }</span>
+    @Test
+    public void test_main_fileWithAllTokenTypes() throws Exception {
+<span class="nc" id="L596">        File temp = File.createTempFile(&quot;all&quot;, &quot;.txt&quot;);</span>
+<span class="nc" id="L597">        temp.deleteOnExit();</span>
+<span class="nc" id="L598">        PrintWriter pw = new PrintWriter(temp);</span>
+<span class="nc" id="L599">        pw.println(&quot;and 123 abc #A ;comment&quot;);</span>
+<span class="nc" id="L600">        pw.println(&quot;( ) [ ]&quot;);</span>
+<span class="nc" id="L601">        pw.close();</span>
+        
+<span class="nc" id="L603">        String out = runMainWithArgsAndInput(new String[]{temp.getAbsolutePath()}, null);</span>
+<span class="nc" id="L604">        assertTrue(out.contains(&quot;keyword&quot;));</span>
+<span class="nc" id="L605">        assertTrue(out.contains(&quot;numeric&quot;));</span>
+<span class="nc" id="L606">        assertTrue(out.contains(&quot;identifier&quot;));</span>
+<span class="nc" id="L607">        assertTrue(out.contains(&quot;character&quot;));</span>
+<span class="nc" id="L608">        assertTrue(out.contains(&quot;comment&quot;));</span>
+<span class="nc" id="L609">    }</span>
+ // Test the specific case where token ends with EOF (res == -1 paths in get_token)
+    @Test
+    public void test_main_identifierEndingAtEOF_NoSpace() {
+<span class="nc" id="L613">        String out = runMainWithArgsAndInput(new String[]{}, &quot;testword&quot;);</span>
+<span class="nc" id="L614">        assertEquals(&quot;identifier,\&quot;testword\&quot;.\n&quot;, out);</span>
+<span class="nc" id="L615">    }</span>
+
+    @Test
+    public void test_main_numberEndingAtEOF_NoSpace() {
+<span class="nc" id="L619">        String out = runMainWithArgsAndInput(new String[]{}, &quot;999&quot;);</span>
+<span class="nc" id="L620">        assertEquals(&quot;numeric,999.\n&quot;, out);</span>
+<span class="nc" id="L621">    }</span>
+
+    // Test tokens that end with special symbols (hits unget_char path)
+    @Test
+    public void test_main_keywordBeforeMultipleSymbols() {
+<span class="nc" id="L626">        String out = runMainWithArgsAndInput(new String[]{}, &quot;and()&quot;);</span>
+<span class="nc" id="L627">        assertTrue(out.contains(&quot;keyword,\&quot;and\&quot;&quot;));</span>
+<span class="nc" id="L628">        assertTrue(out.contains(&quot;lparen&quot;));</span>
+<span class="nc" id="L629">        assertTrue(out.contains(&quot;rparen&quot;));</span>
+<span class="nc" id="L630">    }</span>
+
+    @Test
+    public void test_main_numberBeforeMultipleSymbols() {
+<span class="nc" id="L634">        String out = runMainWithArgsAndInput(new String[]{}, &quot;999[]&quot;);</span>
+<span class="nc" id="L635">        assertTrue(out.contains(&quot;numeric,999&quot;));</span>
+<span class="nc" id="L636">        assertTrue(out.contains(&quot;lsquare&quot;));</span>
+<span class="nc" id="L637">        assertTrue(out.contains(&quot;rsquare&quot;));</span>
+<span class="nc" id="L638">    }</span>
+
+    // Test the id==0 &amp;&amp; ch==59 path (semicolon after regular token)
+    @Test
+    public void test_main_identifierBeforeSemicolon() {
+<span class="nc" id="L643">        String out = runMainWithArgsAndInput(new String[]{}, &quot;word;test&quot;);</span>
+<span class="nc" id="L644">        assertTrue(out.contains(&quot;identifier,\&quot;word\&quot;&quot;));</span>
+<span class="nc" id="L645">        assertTrue(out.contains(&quot;comment,\&quot;;test\&quot;&quot;));</span>
+<span class="nc" id="L646">    }</span>
+
+    @Test
+    public void test_main_numberBeforeSemicolon() {
+<span class="nc" id="L650">        String out = runMainWithArgsAndInput(new String[]{}, &quot;777;comment&quot;);</span>
+<span class="nc" id="L651">        assertTrue(out.contains(&quot;numeric,777&quot;));</span>
+<span class="nc" id="L652">        assertTrue(out.contains(&quot;comment,\&quot;;comment\&quot;&quot;));</span>
+<span class="nc" id="L653">    }</span>
+
+    // Test strings/quotes more thoroughly (id==1 and id==2 paths)
+    @Test
+    public void test_main_quoteAtStart() {
+<span class="nc" id="L658">        String out = runMainWithArgsAndInput(new String[]{}, &quot;\&quot;word&quot;);</span>
+        // This hits the id==2 path in get_token
+<span class="nc bnc" id="L660" title="All 2 branches missed.">        assertTrue(out.length() &gt; 0);</span>
+<span class="nc" id="L661">    }</span>
+
+    @Test
+    public void test_main_quoteWithClosingQuote() {
+<span class="nc" id="L665">        String out = runMainWithArgsAndInput(new String[]{}, &quot;\&quot;hello\&quot;&quot;);</span>
+        // Should hit the ch=='&quot;' append path
+<span class="nc bnc" id="L667" title="All 2 branches missed.">        assertTrue(out.length() &gt; 0);</span>
+<span class="nc" id="L668">    }</span>
+
+    // Test mixed special symbols and tokens
+    @Test
+    public void test_main_complexMixedInput() {
+<span class="nc" id="L673">        String out = runMainWithArgsAndInput(new String[]{}, &quot;(and[123]or,if)&quot;);</span>
+<span class="nc" id="L674">        assertTrue(out.contains(&quot;lparen&quot;));</span>
+<span class="nc" id="L675">        assertTrue(out.contains(&quot;keyword,\&quot;and\&quot;&quot;));</span>
+<span class="nc" id="L676">        assertTrue(out.contains(&quot;lsquare&quot;));</span>
+<span class="nc" id="L677">        assertTrue(out.contains(&quot;numeric,123&quot;));</span>
+<span class="nc" id="L678">        assertTrue(out.contains(&quot;rsquare&quot;));</span>
+<span class="nc" id="L679">        assertTrue(out.contains(&quot;keyword,\&quot;or\&quot;&quot;));</span>
+<span class="nc" id="L680">        assertTrue(out.contains(&quot;comma&quot;));</span>
+<span class="nc" id="L681">        assertTrue(out.contains(&quot;keyword,\&quot;if\&quot;&quot;));</span>
+<span class="nc" id="L682">        assertTrue(out.contains(&quot;rparen&quot;));</span>
+<span class="nc" id="L683">    }</span>
+
+    // Test multiple consecutive special symbols
+    @Test
+    public void test_main_consecutiveParens() {
+<span class="nc" id="L688">        String out = runMainWithArgsAndInput(new String[]{}, &quot;((()))&quot;);</span>
+<span class="nc" id="L689">        int count = out.split(&quot;lparen&quot;).length - 1;</span>
+<span class="nc" id="L690">        assertEquals(3, count);</span>
+<span class="nc" id="L691">    }</span>
+
+    // Test all error cases
+    @Test
+    public void test_main_multipleErrorTokens() {
+<span class="nc" id="L696">        String out = runMainWithArgsAndInput(new String[]{}, &quot;@ # $ % ^&quot;);</span>
+<span class="nc" id="L697">        int errorCount = out.split(&quot;error&quot;).length - 1;</span>
+<span class="nc bnc" id="L698" title="All 2 branches missed.">        assertTrue(errorCount &gt;= 4);</span>
+<span class="nc" id="L699">    }</span>
+
+    // Test file with just whitespace
+    @Test
+    public void test_main_fileWithOnlyWhitespace() throws Exception {
+<span class="nc" id="L704">        File temp = File.createTempFile(&quot;whitespace&quot;, &quot;.txt&quot;);</span>
+<span class="nc" id="L705">        temp.deleteOnExit();</span>
+<span class="nc" id="L706">        PrintWriter pw = new PrintWriter(temp);</span>
+<span class="nc" id="L707">        pw.print(&quot;   \n\n   \n&quot;);</span>
+<span class="nc" id="L708">        pw.close();</span>
+        
+<span class="nc" id="L710">        String out = runMainWithArgsAndInput(new String[]{temp.getAbsolutePath()}, null);</span>
+<span class="nc" id="L711">        assertEquals(&quot;&quot;, out);</span>
+<span class="nc" id="L712">    }</span>
+
+    // Test file with single character
+    @Test
+    public void test_main_fileWithSingleChar() throws Exception {
+<span class="nc" id="L717">        File temp = File.createTempFile(&quot;single&quot;, &quot;.txt&quot;);</span>
+<span class="nc" id="L718">        temp.deleteOnExit();</span>
+<span class="nc" id="L719">        PrintWriter pw = new PrintWriter(temp);</span>
+<span class="nc" id="L720">        pw.print(&quot;a&quot;);</span>
+<span class="nc" id="L721">        pw.close();</span>
+        
+<span class="nc" id="L723">        String out = runMainWithArgsAndInput(new String[]{temp.getAbsolutePath()}, null);</span>
+<span class="nc" id="L724">        assertEquals(&quot;identifier,\&quot;a\&quot;.\n&quot;, out);</span>
+<span class="nc" id="L725">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.13.202504020838</span>UnitTests (1) (Dec 2, 2025 2:28:33 PM)</div></body></html>
